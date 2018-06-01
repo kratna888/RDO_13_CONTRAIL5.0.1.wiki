@@ -147,12 +147,19 @@ virt-customize  -a /var/lib/libvirt/images/CentOS-7-x86_64-GenericCloud_underclo
   --selinux-relabel
 ```
 
+Step 7:  
+
+```
+undercloud_hostname=queensa
+hostnamectl set-hostname ${undercloud_hostname}.local
+hostnamectl set-hostname --transient ${undercloud_hostname}.local
+```
+
 you still need to import the nodes into ironic and introspect:
 su - stack
 source /home/stack/stackrc
 openstack overcloud node import /home/stack/instack-env.json
 openstack overcloud node introspect --all-manageable --provide
-
 
 
 
